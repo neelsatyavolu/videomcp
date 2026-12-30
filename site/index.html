@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>video-mcp: footage sorter for video editors on macOS</title>
 <meta name="description" content="video-mcp splits A-roll from B-roll, groups clips by topic and pulls bad takes into _rejects, using the Claude, Codex or Grok CLI you're already signed in to. Free and open source for macOS.">
-<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f3f2" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://videomcp.xanom.co/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://videomcp.xanom.co/">
@@ -18,410 +18,218 @@
 <meta property="og:image:alt" content="video-mcp: Sort the shoot. Keep the good takes. Three raw clips filed into Coffee/a-roll, Coffee/b-roll and _rejects.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="assets/ui/code/fragment.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
-<link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/marquee-row/moment.js">
-<script defer src="app.js"></script>
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/app.js"></script>
 <script defer src="https://analytics.n3el.dev/p.js"></script>
 </head>
 <body>
-<!-- type: software (a CLI footage sorter for video editors; site-kind software)
-     brand kept: the existing palette (warm off-black #0e0e0d, paper #f1efe8, record red, keep green), Geist,
-     Geist Mono and Instrument Serif, and the record-dot logo. No palette or pairing deal (owner decision).
-     deal: hero triptych, nav nav-centre, close close-word, footer footer-columns, rhythm dark-band, buttons arrow,
-     mark ring (not used: the client's own record-dot logo replaces it), ground sky, radius soft (the brand's 8 to 12px)
-     moments: marquee-row, the last row of #install (the video formats it reads) -->
-
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo vm-logo" href="#top"><span class="vm-rec" aria-hidden="true"></span>video-mcp</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#sort">Sorting</a></div>
-      <div class="nav__item"><a class="nav__link" href="#how">Steps</a></div>
-      <div class="nav__item"><a class="nav__link" href="#agents">Agents</a></div>
-      <div class="nav__item">
-        <a class="nav__link" href="#install">Install <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Install</p>
-              <a href="#install">One-line install<span>One curl command in Terminal</span></a>
-              <a href="https://github.com/neelsatyavolu/videomcp#other-install-options">From source<span>Clone and build from GitHub</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Also included</p>
-              <a href="#faq">MCP server<span>Video tools for your agents</span></a>
-              <a href="https://github.com/neelsatyavolu/videomcp/releases">Releases<span>Every version and its notes</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="nav__link" href="https://github.com/neelsatyavolu/videomcp">GitHub</a>
-      <a class="btn btn--primary" href="https://github.com/neelsatyavolu/videomcp/releases/latest/download/Install-video-mcp.zip">Download for Mac</a>
+<a class="skip" href="#top">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" class="rec"/></svg>video-mcp</a>
+    <nav class="links" aria-label="Main"><a href="#sort">Sorting</a><a href="#how">Steps</a><a href="#agents">Agents</a><a href="#install">Install</a><a href="#faq">FAQ</a></nav>
+    <div class="nav-end">
+      <a class="quiet" href="https://github.com/neelsatyavolu/videomcp">GitHub</a>
+      <a class="btn small" href="https://github.com/neelsatyavolu/videomcp/releases/latest/download/Install-video-mcp.zip">Download<span class="wide">&nbsp;for Mac</span></a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="span-3">
-        <h1 id="hero-h">Footage sorter for video editors</h1>
-        <p class="hero__lead">Files raw clips into A-roll, B-roll and <code>_rejects</code> by topic, judged by the Claude, Codex or Grok CLI you already use. Free for macOS.</p>
+  <section class="wrap hero" aria-labelledby="hero-h">
+    <div class="hero-text">
+      <h1 id="hero-h">Footage sorter for video editors</h1>
+      <div>
+        <p class="lead">Files raw clips into A-roll, B-roll and <code>_rejects</code> by topic, judged by the Claude, Codex or Grok CLI you already use.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/neelsatyavolu/videomcp/releases/latest/download/Install-video-mcp.zip"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Mac</a>
+          <a class="btn tint" href="#install">Install in Terminal</a>
+        </div>
+        <p class="fine">Free and open source. Needs macOS.</p>
       </div>
-      <div class="ly-collage span-6 start-4" role="img" aria-label="A shoot of nine clips being sorted: the clip list with where each one goes, the sort command, the folders it makes, the footage report and the agent's verdict on a restarted take">
-        <div class="ly-collage__set is-on">
-          <div class="ly-piece pc-bin" style="left: 4%; top: 6%; width: 60%">
-            <div class="pc-head"><span>shoot/</span><span>9 clips</span></div>
-            <ol>
-              <li><span>intro_take2.mp4</span><i class="ok">Desk Lamp Setup/a-roll</i></li>
-              <li><span>intro_take1.mp4</span><i class="no">_rejects · restarted line</i></li>
-              <li><span>coffee_talk.mp4</span><i class="ok">Coffee/a-roll</i></li>
-              <li><span>grinder_closeup.mp4</span><i class="ok">Coffee/b-roll</i></li>
-              <li><span>grinder_closeup_2.mp4</span><i class="no">_rejects · near-duplicate</i></li>
-              <li><span>IMG_0412.MOV</span><i class="no">_rejects · mostly black</i></li>
-            </ol>
-          </div>
-          <div class="ly-piece pc-agent" style="left: 68%; top: 30%; width: 28%">
-            <span class="pc-lbl">Judged by</span>
-            <span class="pc-ag"><span class="ic-tile ic-tile--32"><img class="ic ic-land" src="assets/icons/claude-code.svg" alt="" data-icon="claude-code" width="40" height="25"></span>Claude Code</span>
-            <span class="pc-ag"><span class="ic-tile ic-tile--32"><img class="ic ic-ink" src="assets/icons/codex.svg" alt="" data-icon="codex" width="40" height="40"></span>Codex</span>
-            <span class="pc-ag"><span class="ic-tile ic-tile--32"><img class="ic ic-ink" src="assets/icons/grok.svg" alt="" data-icon="grok" width="40" height="38"></span>Grok</span>
-          </div>
-          <div class="ly-piece pc-term" style="left: 36%; top: auto; bottom: 4%; width: 60%">
-            <span><b>$</b> video-mcp sort ~/Footage/shoot</span>
-            <span class="dim">9 to move · 5 keep · 4 reject</span>
-            <span>Moved 9 file(s).</span>
-          </div>
-        </div>
-        <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece pc-tree" style="left: 4%; top: 6%; width: 44%">
-            <span class="pc-lbl">Finder · shoot</span>
-            <ul>
-              <li>Coffee/</li><li class="in">a-roll/</li><li class="in">b-roll/</li>
-              <li>Desk Lamp Setup/</li><li class="in">a-roll/</li><li class="in">b-roll/</li>
-              <li class="no">_rejects/</li><li class="md">footage-report.md</li>
-            </ul>
-          </div>
-          <div class="ly-piece pc-report" style="left: 40%; top: 34%; width: 56%; height: 62%">
-            <span class="pc-lbl">footage-report.md</span>
-            <strong>Footage report</strong>
-            <span><b>9 clips</b> · 5 keep · 4 reject</span>
-            <table>
-              <thead><tr><th>Topic</th><th>A-roll</th><th>B-roll</th><th>Rejected</th></tr></thead>
-              <tbody><tr><td>Coffee</td><td>1</td><td>1</td><td>2</td></tr><tr><td>Desk Lamp Setup</td><td>1</td><td>2</td><td>2</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece pc-verdict" style="left: 4%; top: 6%; width: 58%">
-            <span class="pc-lbl">intro_take1.mp4 · claude</span>
-            <code>"verdict": <i class="no">"reject"</i>,</code>
-            <code>"issues": ["flubbed"],</code>
-            <code>"reason": "Restarted the opening line"</code>
-          </div>
-          <div class="ly-piece pc-checks" style="left: 50%; top: 44%; width: 46%; height: 52%">
-            <span class="pc-lbl">coffee_talk.mp4 · 0:05</span>
-            <span class="row"><span>Speech</span><i class="ok">82% · A-roll</i></span>
-            <span class="row"><span>Focus</span><i>sharp</i></span>
-            <span class="row"><span>Exposure</span><i>even</i></span>
-            <span class="row"><span>Clipped audio</span><i>none</i></span>
-          </div>
-          <div class="ly-piece pc-term" style="left: 4%; top: 72%; width: 42%">
-            <span><b>$</b> video-mcp sort --undo</span>
-            <span class="dim">Restored 9 files.</span>
-          </div>
-        </div>
-      </div>
-      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="https://github.com/neelsatyavolu/videomcp/releases/latest/download/Install-video-mcp.zip">Download for Mac<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
-    </div></div>
-  </section>
+    </div>
 
-  <section class="section" id="sort" aria-labelledby="sort-h">
-    <div class="wrap">
-      <div class="grid">
-        <h2 id="sort-h" class="span-5">Sorts a whole footage folder in one run</h2>
-        <p class="span-6 start-7 muted">Add <code>--dry-run</code> to see every move first. It lists each clip with its roll and verdict, groups the shoot into topics, then waits for your yes. <a class="link" href="https://github.com/neelsatyavolu/videomcp#sorting-a-shoot-folder">Read the sort guide</a></p>
+    <div class="desk" data-desk data-state="sorted">
+      <div class="desk-head">
+        <p class="path"><span>shoot</span><span class="count">9 clips</span></p>
+        <div class="seg" data-seg="desk" hidden>
+          <button type="button" data-v="raw" aria-pressed="false">As shot</button>
+          <button type="button" data-v="sorted" aria-pressed="true">Sorted</button>
+        </div>
       </div>
-      <div class="ui app fill" role="img" aria-label="The shoot folder of nine clips beside the terminal running video-mcp sort with --dry-run: each clip judged keep or reject, then grouped into Coffee and Desk Lamp Setup" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-ui-still data-open="Queued" data-work="Judging" data-done="Judged">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb"><span class="vm-rec vm-rec--sm" aria-hidden="true"></span>Footage <i>/</i> <b>shoot</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Clips<em>9</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Keep<em>5</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>Reject<em>4</em></span>
-                <span class="ui-win__label">Topics</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Coffee</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Desk Lamp Setup</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Clip</span><span>Goes to</span><span>Verdict</span><span>Length</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">A</span><span class="ui-win__who">intro_take2.mp4</span><span class="ui-win__sub">Desk Lamp Setup · a-roll</span><span class="ui-win__st is-done" data-st>Keep</span><span class="ui-win__age">0:05</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">A</span><span class="ui-win__who">intro_take1.mp4</span><span class="ui-win__sub">_rejects · restarted line</span><span class="ui-win__st is-you" data-st>Reject</span><span class="ui-win__age">0:06</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">A</span><span class="ui-win__who">coffee_talk.mp4</span><span class="ui-win__sub">Coffee · a-roll</span><span class="ui-win__st is-done" data-st>Keep</span><span class="ui-win__age">0:05</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">B</span><span class="ui-win__who">grinder_closeup.mp4</span><span class="ui-win__sub">Coffee · b-roll</span><span class="ui-win__st is-done" data-st>Keep</span><span class="ui-win__age">0:06</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">B</span><span class="ui-win__who">grinder_closeup_2.mp4</span><span class="ui-win__sub">_rejects · near-duplicate</span><span class="ui-win__st is-you" data-st>Reject</span><span class="ui-win__age">0:06</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">B</span><span class="ui-win__who">lamp_unbox.mp4</span><span class="ui-win__sub">Desk Lamp Setup · b-roll</span><span class="ui-win__st is-done" data-st>Keep</span><span class="ui-win__age">0:12</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">B</span><span class="ui-win__who">desk_wide.mp4</span><span class="ui-win__sub">Desk Lamp Setup · b-roll</span><span class="ui-win__st is-done" data-st>Keep</span><span class="ui-win__age">0:09</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">B</span><span class="ui-win__who">IMG_0412.MOV</span><span class="ui-win__sub">_rejects · mostly black</span><span class="ui-win__st is-you" data-st>Reject</span><span class="ui-win__age">0:04</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">B</span><span class="ui-win__who">IMG_0413.MOV</span><span class="ui-win__sub">_rejects · too short</span><span class="ui-win__st is-you" data-st>Reject</span><span class="ui-win__age">0:00</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
+      <div class="raw" data-raw hidden>
+        <ul class="clips" data-bin="raw"></ul>
+        <div class="run">
+          <code><span class="dim">$</span> video-mcp sort ~/Footage/shoot</code>
+          <button type="button" class="btn small" data-run>Sort them</button>
         </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-panel ui-term" data-ui="terminal-run">
-            <div class="ui-term__head">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-term__title">Footage/shoot</span>
-              <span class="ui-meta">zsh</span>
-              <span class="ui-spacer"></span>
-            </div>
-            <div class="ui-term__screen" data-term-screen>
-              <div class="ui-term__track" data-term-track>
-                <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">Footage/</span>shoot</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>video-mcp sort . --dry-run</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__dim">Using claude to judge clips.</span></div>
-                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>9 of 9 clips</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">intro_take2.mp4</span><span class="ui-term__n">a-roll</span><span class="ui-term__t">keep</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">intro_take1.mp4</span><span class="ui-term__n">a-roll</span><span class="ui-term__t">reject</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">coffee_talk.mp4</span><span class="ui-term__n">a-roll</span><span class="ui-term__t">keep</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">grinder_closeup.mp4</span><span class="ui-term__n">b-roll</span><span class="ui-term__t">keep</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">grinder_closeup_2.mp4</span><span class="ui-term__n">b-roll</span><span class="ui-term__t">reject</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">lamp_unbox.mp4</span><span class="ui-term__n">b-roll</span><span class="ui-term__t">keep</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">desk_wide.mp4</span><span class="ui-term__n">b-roll</span><span class="ui-term__t">keep</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">IMG_0412.MOV</span><span class="ui-term__n">b-roll</span><span class="ui-term__t">reject</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">IMG_0413.MOV</span><span class="ui-term__n">b-roll</span><span class="ui-term__t">reject</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__dim">Grouping 9 clips into topics…</span></div>
-                <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__key">keep</span><span class="ui-term__dim">Desk Lamp Setup/a-roll/intro_take2.mp4</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__key">reject</span><span class="ui-term__dim">_rejects/Desk Lamp Setup/a-roll/intro_take1.mp4</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__key">keep</span><span class="ui-term__dim">Coffee/a-roll/coffee_talk.mp4</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__key">keep</span><span class="ui-term__dim">Coffee/b-roll/grinder_closeup.mp4</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__key">reject</span><span class="ui-term__dim">_rejects/Coffee/b-roll/grinder_closeup_2.mp4</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__key">keep</span><span class="ui-term__dim">Desk Lamp Setup/b-roll/lamp_unbox.mp4</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__key">keep</span><span class="ui-term__dim">Desk Lamp Setup/b-roll/desk_wide.mp4</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__key">reject</span><span class="ui-term__dim">_rejects/Coffee/b-roll/IMG_0412.MOV</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__key">reject</span><span class="ui-term__dim">_rejects/Desk Lamp Setup/b-roll/IMG_0413.MOV</span></div>
-                <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
-                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">To move</span><span class="ui-term__val">9 clips</span><span class="ui-term__dim">5 keep · 4 reject</span></div>
-                <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Dry run</b><span class="ui-term__dim">nothing moved</span></div>
-                <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">Footage/</span>shoot</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
-              </div>
-            </div>
-          </div>
+      </div>
+      <div class="bins" data-bins>
+        <div class="col">
+          <section class="bin" aria-label="Coffee">
+            <h2 class="bin-h">Coffee<span>2</span></h2>
+            <div class="rolls"><div><p>A-roll</p><ul class="clips" data-bin="coffee-a"><li class="clip" data-i="2" data-to="coffee-a"><svg class="wave" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14.3v19.3M6 16.0v16.0M10 15.8v16.4M14 13.8v20.3M18 10.8v26.5M22 10.4v27.1M26 14.5v19.0M30 22.6v2.7M34 22.6v2.7M38 22.8v2.5M42 22.4v3.1M46 22.0v4.0M50 22.5v3.0M54 22.1v3.9M58 10.9v26.2M62 10.1v27.9M66 15.8v16.4M70 10.7v26.6M74 12.8v22.4M78 15.8v16.5M82 11.6v24.9M86 5.4v37.1M90 7.6v32.8M94 6.4v35.3M98 8.9v30.2M102 8.7v30.7M106 8.3v31.4M110 8.1v31.9M114 11.0v26.0M118 7.5v33.0M122 10.1v27.8M126 12.9v22.2M130 11.2v25.6M134 10.2v27.6M138 6.2v35.5M142 22.4v3.2M146 22.7v2.6M150 22.1v3.8M154 22.2v3.5M158 22.7v2.6"/></svg><span class="file">coffee_<wbr>talk.mp4</span><span class="note"><span class="why ok">Keep</span><span class="len">0:05</span></span></li></ul></div><div><p>B-roll</p><ul class="clips" data-bin="coffee-b"><li class="clip" data-i="3" data-to="coffee-b"><svg class="wave" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true"><path d="M2 21.2v5.6M6 21.8v4.4M10 20.6v6.7M14 21.0v6.0M18 20.9v6.1M22 21.4v5.3M26 21.8v4.5M30 21.4v5.1M34 20.6v6.7M38 21.2v5.5M42 22.5v3.0M46 20.9v6.3M50 21.4v5.3M54 22.4v3.3M58 22.0v4.0M62 21.9v4.2M66 20.3v7.4M70 21.2v5.6M74 20.1v7.7M78 22.4v3.1M82 20.6v6.8M86 21.6v4.8M90 21.9v4.1M94 20.9v6.1M98 21.6v4.9M102 20.6v6.8M106 22.0v4.0M110 22.4v3.1M114 21.6v4.7M118 22.1v3.7M122 21.6v4.8M126 21.8v4.5M130 21.8v4.4M134 20.6v6.7M138 22.5v3.0M142 21.7v4.6M146 21.8v4.5M150 21.8v4.5M154 22.1v3.8M158 22.6v2.9"/></svg><span class="file">grinder_<wbr>closeup.mp4</span><span class="note"><span class="why ok">Keep</span><span class="len">0:06</span></span></li></ul></div></div>
+          </section>
+          <a class="bin report" href="#how"><span class="file">footage-report.md</span><span>Where each clip went, and why</span></a>
         </div>
+        <section class="bin" aria-label="Desk Lamp Setup">
+          <h2 class="bin-h">Desk Lamp Setup<span>3</span></h2>
+          <div class="rolls"><div><p>A-roll</p><ul class="clips" data-bin="desk-a"><li class="clip" data-i="0" data-to="desk-a"><svg class="wave" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12.9v22.1M6 11.6v24.8M10 12.2v23.5M14 10.8v26.4M18 12.3v23.4M22 13.9v20.2M26 15.8v16.5M30 13.8v20.5M34 12.1v23.8M38 14.8v18.3M42 14.3v19.3M46 15.9v16.2M50 10.4v27.2M54 12.8v22.4M58 8.8v30.3M62 14.8v18.3M66 9.7v28.7M70 15.1v17.8M74 9.3v29.4M78 8.1v31.9M82 12.9v22.1M86 12.2v23.6M90 12.1v23.9M94 8.9v30.1M98 8.2v31.6M102 6.1v35.8M106 12.3v23.4M110 13.1v21.8M114 11.3v25.3M118 13.2v21.6M122 8.6v30.8M126 14.6v18.8M130 14.3v19.3M134 14.5v19.0M138 9.1v29.9M142 13.4v21.2M146 13.4v21.1M150 12.4v23.2M154 8.6v30.9M158 9.6v28.8"/></svg><span class="file">intro_<wbr>take2.mp4</span><span class="note"><span class="why ok">Keep</span><span class="len">0:05</span></span></li></ul></div><div><p>B-roll</p><ul class="clips" data-bin="desk-b"><li class="clip" data-i="5" data-to="desk-b"><svg class="wave" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true"><path d="M2 22.3v3.4M6 20.5v7.0M10 20.6v6.9M14 22.2v3.5M18 21.9v4.3M22 20.2v7.5M26 20.7v6.6M30 21.1v5.9M34 22.1v3.9M38 22.1v3.8M42 20.9v6.1M46 21.2v5.6M50 20.1v7.8M54 20.7v6.6M58 20.4v7.3M62 22.2v3.5M66 21.6v4.7M70 20.4v7.3M74 20.4v7.2M78 21.0v6.0M82 20.6v6.9M86 21.9v4.2M90 22.2v3.6M94 20.9v6.1M98 20.9v6.2M102 20.2v7.6M106 22.0v4.0M110 20.4v7.2M114 20.1v7.9M118 22.6v2.9M122 20.1v7.8M126 22.4v3.3M130 22.5v3.0M134 20.4v7.3M138 21.7v4.6M142 20.7v6.6M146 20.4v7.3M150 21.0v6.0M154 20.6v6.9M158 22.4v3.2"/></svg><span class="file">lamp_<wbr>unbox.mp4</span><span class="note"><span class="why ok">Keep</span><span class="len">0:12</span></span></li><li class="clip" data-i="6" data-to="desk-b"><svg class="wave" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true"><path d="M2 21.4v5.1M6 20.2v7.5M10 20.4v7.2M14 20.1v7.7M18 20.8v6.4M22 20.4v7.1M26 21.9v4.2M30 22.6v2.8M34 21.0v6.0M38 20.7v6.6M42 22.1v3.9M46 22.0v4.0M50 22.6v2.9M54 21.9v4.2M58 21.0v6.0M62 21.8v4.5M66 20.2v7.5M70 20.9v6.3M74 20.4v7.2M78 22.1v3.9M82 21.9v4.2M86 22.5v3.0M90 21.7v4.6M94 21.2v5.5M98 21.4v5.1M102 21.8v4.5M106 20.1v7.9M110 21.9v4.1M114 21.2v5.5M118 22.1v3.8M122 22.4v3.2M126 20.1v7.8M130 21.4v5.3M134 21.4v5.3M138 22.4v3.3M142 21.4v5.3M146 21.1v5.7M150 21.2v5.6M154 21.9v4.3M158 21.4v5.3"/></svg><span class="file">desk_<wbr>wide.mp4</span><span class="note"><span class="why ok">Keep</span><span class="len">0:09</span></span></li></ul></div></div>
+        </section>
+        <section class="bin" aria-label="Rejects">
+          <h2 class="bin-h">_rejects<span>4</span></h2>
+          <p class="rej-p">Moved aside, never deleted</p><ul class="clips" data-bin="rej"><li class="clip out" data-i="1" data-to="rej"><svg class="wave" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7.2v33.5M6 6.0v36.0M10 10.3v27.3M14 6.9v34.1M18 6.9v34.1M22 7.8v32.5M26 7.4v33.2M30 7.1v33.7M34 9.1v29.8M38 10.3v27.3M42 11.7v24.6M46 7.1v33.7M50 12.1v23.8M54 7.0v34.0M58 6.6v34.7M62 5.4v37.1M66 23.0v2.0M70 23.0v2.0M74 23.0v2.0M78 23.0v2.0M82 23.0v2.0M86 11.8v24.5M90 14.8v18.4M94 15.6v16.9M98 10.4v27.2M102 12.3v23.4M106 14.3v19.4M110 16.2v15.6M114 10.2v27.6M118 15.3v17.3M122 13.2v21.6M126 10.1v27.8M130 13.0v22.0M134 11.8v24.5M138 11.6v24.8M142 22.6v2.7M146 22.1v3.8M150 22.4v3.1M154 22.8v2.4M158 22.6v2.9"/></svg><span class="file">intro_<wbr>take1.mp4</span><span class="note"><span class="why">Restarted line</span><span class="len">0:06</span></span></li><li class="clip out" data-i="4" data-to="rej"><svg class="wave" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true"><path d="M2 22.4v3.1M6 22.2v3.6M10 20.1v7.8M14 21.4v5.3M18 20.1v7.7M22 22.4v3.2M26 21.4v5.2M30 22.1v3.7M34 21.4v5.1M38 22.2v3.5M42 21.9v4.3M46 21.4v5.2M50 20.1v7.7M54 21.8v4.4M58 22.4v3.3M62 20.6v6.8M66 21.4v5.2M70 20.8v6.4M74 22.4v3.3M78 20.8v6.4M82 22.4v3.1M86 20.4v7.3M90 21.1v5.9M94 20.9v6.1M98 22.3v3.4M102 20.3v7.4M106 22.6v2.9M110 20.4v7.1M114 22.1v3.8M118 21.9v4.3M122 20.6v6.7M126 22.1v3.7M130 22.6v2.9M134 20.9v6.1M138 20.6v6.8M142 21.9v4.1M146 21.1v5.7M150 22.6v2.9M154 20.2v7.5M158 20.6v6.8"/></svg><span class="file">grinder_<wbr>closeup_<wbr>2.mp4</span><span class="note"><span class="why">Near-duplicate</span><span class="len">0:06</span></span></li><li class="clip out dark" data-i="7" data-to="rej"><svg class="wave" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true"><path d="M2 23.2v1.6M6 23.2v1.6M10 23.2v1.6M14 23.2v1.6M18 23.2v1.6M22 23.2v1.6M26 23.2v1.6M30 23.2v1.6M34 23.2v1.6M38 23.2v1.6M42 23.2v1.6M46 23.2v1.6M50 23.2v1.6M54 23.2v1.6M58 23.2v1.6M62 23.2v1.6M66 23.2v1.6M70 23.2v1.6M74 23.2v1.6M78 23.2v1.6M82 23.2v1.6M86 23.2v1.6M90 23.2v1.6M94 23.2v1.6M98 23.2v1.6M102 23.2v1.6M106 23.2v1.6M110 23.2v1.6M114 23.2v1.6M118 23.2v1.6M122 23.2v1.6M126 23.2v1.6M130 23.2v1.6M134 23.2v1.6M138 23.2v1.6M142 23.2v1.6M146 23.2v1.6M150 23.2v1.6M154 23.2v1.6M158 23.2v1.6"/></svg><span class="file">IMG_<wbr>0412.MOV</span><span class="note"><span class="why">Mostly black</span><span class="len">0:04</span></span></li><li class="clip out" data-i="8" data-to="rej"><svg class="wave" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true"><path d="M2 20.7v6.6M6 21.1v5.7M10 20.9v6.3M14 21.6v4.8M18 21.1v5.7"/></svg><span class="file">IMG_<wbr>0413.MOV</span><span class="note"><span class="why">Too short</span><span class="len">0:00</span></span></li></ul>
+        </section>
       </div>
     </div>
   </section>
 
-  <section class="section" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="how-h">Sorts a shoot in 3 steps</h2>
+  <section class="wrap sec split" id="sort" aria-labelledby="sort-h">
+    <div class="say">
+      <h2 id="sort-h">Sorts a whole footage folder in one run</h2>
+      <p>Add <code>--dry-run</code> to see every move first. It lists each clip with its roll and verdict, groups the shoot into topics, then waits for your yes.</p>
+      <p><a class="link" href="https://github.com/neelsatyavolu/videomcp#sorting-a-shoot-folder">Read the sort guide</a></p>
+    </div>
+    <div class="term" data-term>
+      <div class="seg" data-seg="term" hidden>
+        <button type="button" data-v="dry" aria-pressed="true">Dry run</button>
+        <button type="button" data-v="real" aria-pressed="false">Sort</button>
+        <button type="button" data-v="undo" aria-pressed="false">Undo</button>
       </div>
-      <div class="grid">
-        <article class="card card--row card--open m-nolift span-4">
-          <span class="step-num">1</span>
-          <h3>Measures every video clip on your Mac</h3>
-          <p>Speech-to-text, keyframes, on-screen text and ffmpeg checks for focus, exposure, shake and clipped audio.</p>
-          <div class="panel">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:24px" data-ui-loop>
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head">
-                  <div class="ui-title">intro_take1.mp4</div>
-                  <span class="ui-spacer"></span>
-                  <div class="ui-meta" data-checks-count>2 of 5</div>
-                </div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-check__label">Transcript with whisper.cpp</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-check__label">Keyframes and on-screen text</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-check__label">Focus and exposure</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-check__label">Shake and clipped audio</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-check__label">Silence and black frames</span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open m-nolift span-4">
-          <span class="step-num">2</span>
-          <h3>Asks Claude, Codex or Grok for a verdict</h3>
-          <p>Your agent CLI reads the transcript, the measurements and a few keyframes, then says keep or reject and why.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:24px" data-ui-still>
-              <div class="ui ui-panel ui-code" data-ui="code">
-                <div class="ui-code__tabs">
-                  <span class="ui-code__tab is-on"><i class="ui-code__lang">{ }</i>intro_take1.mp4</span>
-                  <span class="ui-spacer"></span>
-                  <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>claude</span>
-                </div>
-                <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1">{</span>
-<span class="ui-code__ln" data-n="2">  <span class="k">"summary"</span>: <span class="c">"Restarted intro"</span>,</span>
-<span class="ui-code__ln is-mark" data-n="3">  <span class="k">"verdict"</span>: <span class="f">"reject"</span>,</span>
-<span class="ui-code__ln" data-n="4" data-note="Restarts and stumbles count as flubbed.">  <span class="k">"issues"</span>: [<span class="f">"flubbed"</span>],</span>
-<span class="ui-code__ln" data-n="5" data-note="The reason goes into footage-report.md.">  <span class="k">"reason"</span>: <span class="c">"Restarted line"</span>,</span>
-<span class="ui-code__ln" data-n="6">  <span class="k">"spoken_line"</span>: <span class="n">null</span></span>
-<span class="ui-code__ln" data-n="7">}</span></code></pre>
-                <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Moves to _rejects</span></div>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open m-nolift span-4">
-          <span class="step-num">3</span>
-          <h3>Files the footage by topic and roll</h3>
-          <p>Moves each clip into its topic folder or <code>_rejects</code>, and writes a report with every reason.</p>
-          <div class="panel">
-            <div class="dg" data-dg-still data-diagram><script type="application/json">{"layout": "tree", "alt": "The shoot folder after a sort: Coffee and Desk Lamp Setup each hold an a-roll and a b-roll folder, and four clips sit in _rejects.", "motion": {"pulse": "none"}, "root": {"label": "shoot", "icon": "ui:folder", "children": [{"label": "Coffee", "icon": "ui:folder", "children": [{"label": "a-roll, 1 clip"}, {"label": "b-roll, 1 clip"}]}, {"label": "Desk Lamp Setup", "icon": "ui:folder", "children": [{"label": "a-roll, 1 clip"}, {"label": "b-roll, 2 clips"}]}, {"label": "_rejects", "icon": "ui:folder", "children": [{"label": "4 clips"}]}]}}</script></div>
-          </div>
-        </article>
+      <div class="screens">
+        <pre data-screen="dry" tabindex="0" aria-label="A dry run"><span class="dim">$</span> video-mcp sort ~/Footage/shoot --dry-run
+<span class="dim">Using claude to judge clips.</span>
+<span class="dim">Grouping 9 clips into topics…</span>
+
+<span class="ok">keep  </span>  Desk Lamp Setup/a-roll/intro_take2.mp4
+<span class="no">reject</span>  _rejects/Desk Lamp Setup/a-roll/intro_take1.mp4
+<span class="ok">keep  </span>  Coffee/a-roll/coffee_talk.mp4
+<span class="ok">keep  </span>  Coffee/b-roll/grinder_closeup.mp4
+<span class="no">reject</span>  _rejects/Coffee/b-roll/grinder_closeup_2.mp4
+<span class="ok">keep  </span>  Desk Lamp Setup/b-roll/lamp_unbox.mp4
+<span class="ok">keep  </span>  Desk Lamp Setup/b-roll/desk_wide.mp4
+<span class="no">reject</span>  _rejects/Coffee/b-roll/IMG_0412.MOV
+<span class="no">reject</span>  _rejects/Desk Lamp Setup/b-roll/IMG_0413.MOV
+
+To move  9 clips   <span class="ok">5 keep</span> · <span class="no">4 reject</span>
+Dry run  nothing moved</pre>
+        <pre data-screen="real" tabindex="0" aria-label="A sort" hidden><span class="dim">$</span> video-mcp sort ~/Footage/shoot
+<span class="dim">Using claude to judge clips.</span>
+<span class="dim">Grouping 9 clips into topics…</span>
+
+<span class="ok">keep  </span>  Desk Lamp Setup/a-roll/intro_take2.mp4
+<span class="no">reject</span>  _rejects/Desk Lamp Setup/a-roll/intro_take1.mp4
+<span class="ok">keep  </span>  Coffee/a-roll/coffee_talk.mp4
+<span class="ok">keep  </span>  Coffee/b-roll/grinder_closeup.mp4
+<span class="no">reject</span>  _rejects/Coffee/b-roll/grinder_closeup_2.mp4
+<span class="ok">keep  </span>  Desk Lamp Setup/b-roll/lamp_unbox.mp4
+<span class="ok">keep  </span>  Desk Lamp Setup/b-roll/desk_wide.mp4
+<span class="no">reject</span>  _rejects/Coffee/b-roll/IMG_0412.MOV
+<span class="no">reject</span>  _rejects/Desk Lamp Setup/b-roll/IMG_0413.MOV
+
+9 to move · <span class="ok">5 keep</span> · <span class="no">4 reject</span>
+Moved 9 file(s).</pre>
+        <pre data-screen="undo" tabindex="0" aria-label="An undo" hidden><span class="dim">$</span> video-mcp sort --undo
+Restored 9 files.</pre>
       </div>
     </div>
   </section>
 
-  <section class="section" id="agents" aria-labelledby="agents-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-5">
-          <h2 id="agents-h">Judged by Claude Code, Codex or Grok</h2>
-          <p class="t-lead">video-mcp runs the agent CLI you already use, signed in as you, in read-only mode. No API keys to set up.</p>
-          <ul class="vm-facts">
-            <li><code>--agent claude|codex|grok</code> picks one; otherwise the first one installed.</li>
-            <li>A clip with speech over 40% of its length is A-roll.</li>
-            <li>Re-runs only sort clips added since the last run.</li>
-          </ul>
-          <a class="link" href="https://github.com/neelsatyavolu/videomcp#sorting-a-shoot-folder">See every sort option</a>
+  <section class="wrap sec" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">Sorts a shoot in 3 steps</h2>
+    <ol class="steps">
+      <li class="card">
+        <h3>Measures every video clip on your Mac</h3>
+        <p>Speech-to-text, keyframes, on-screen text and ffmpeg checks for focus, exposure, shake and clipped audio.</p>
+        <div class="well">
+          <p class="well-h"><span class="file">coffee_talk.mp4</span><span>0:05</span></p>
+          <div class="play"><svg class="wave" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14.3v19.3M6 16.0v16.0M10 15.8v16.4M14 13.8v20.3M18 10.8v26.5M22 10.4v27.1M26 14.5v19.0M30 22.6v2.7M34 22.6v2.7M38 22.8v2.5M42 22.4v3.1M46 22.0v4.0M50 22.5v3.0M54 22.1v3.9M58 10.9v26.2M62 10.1v27.9M66 15.8v16.4M70 10.7v26.6M74 12.8v22.4M78 15.8v16.5M82 11.6v24.9M86 5.4v37.1M90 7.6v32.8M94 6.4v35.3M98 8.9v30.2M102 8.7v30.7M106 8.3v31.4M110 8.1v31.9M114 11.0v26.0M118 7.5v33.0M122 10.1v27.8M126 12.9v22.2M130 11.2v25.6M134 10.2v27.6M138 6.2v35.5M142 22.4v3.2M146 22.7v2.6M150 22.1v3.8M154 22.2v3.5M158 22.7v2.6"/></svg></div>
+          <dl><div><dt>Speech</dt><dd>82%, so A-roll</dd></div><div><dt>Focus</dt><dd>Sharp</dd></div><div><dt>Exposure</dt><dd>Even</dd></div><div><dt>Clipped audio</dt><dd>None</dd></div></dl>
         </div>
-        <div class="frame frame--split frame--lit span-6 start-7">
-          <div class="dg" data-dg-still data-diagram><script type="application/json">{"layout": "hub", "alt": "video-mcp sends each clip to Claude Code, Codex or Grok for a keep or reject verdict.", "motion": {"pulse": "none"}, "center": {"label": "video-mcp", "icon": "ui:film"}, "spokes": [{"label": "Claude Code", "icon": "claude-code"}, {"label": "Codex", "icon": "codex"}, {"label": "Grok", "icon": "grok"}]}</script></div>
+      </li>
+      <li class="card">
+        <h3>Asks Claude, Codex or Grok for a verdict</h3>
+        <p>Your agent CLI reads the transcript, the measurements and a few keyframes, then says keep or reject and why.</p>
+        <div class="well">
+          <p class="well-h"><span class="file">intro_take1.mp4</span><span>claude</span></p>
+          <pre class="json">{
+  "summary": "Restarted intro",
+  "verdict": <span class="no">"reject"</span>,
+  "issues": ["flubbed"],
+  "reason": "Restarted line",
+  "spoken_line": null
+}</pre>
+          <p class="well-f">Moves to _rejects</p>
         </div>
-      </div>
+      </li>
+      <li class="card">
+        <h3>Files the footage by topic and roll</h3>
+        <p>Moves each clip into its topic folder or <code>_rejects</code>, and writes a report with every reason.</p>
+        <div class="well">
+          <p class="well-h"><span class="file">footage-report.md</span><span>9 clips</span></p>
+          <table>
+            <thead><tr><th scope="col">Topic</th><th scope="col">A-roll</th><th scope="col">B-roll</th><th scope="col">Out</th></tr></thead>
+            <tbody><tr><th scope="row">Coffee</th><td>1</td><td>1</td><td>2</td></tr><tr><th scope="row">Desk Lamp Setup</th><td>1</td><td>2</td><td>2</td></tr></tbody>
+          </table>
+          <p class="well-f"><span class="ok">5 keep</span> · <span class="no">4 reject</span></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap sec split" id="agents" aria-labelledby="agents-h">
+    <div class="say">
+      <h2 id="agents-h">Judged by Claude Code, Codex or Grok</h2>
+      <p>video-mcp runs the agent CLI you already use, signed in as you, in read-only mode. No API keys to set up.</p>
+      <p><a class="link" href="https://github.com/neelsatyavolu/videomcp#sorting-a-shoot-folder">See every sort option</a></p>
+    </div>
+    <div class="card agents">
+      <ul class="logos"><li><img src="/icons/claude-code.svg" alt="" width="28" height="28">Claude Code</li><li><img class="mono" src="/icons/codex.svg" alt="" width="28" height="28">Codex</li><li><img class="mono" src="/icons/grok.svg" alt="" width="28" height="28">Grok</li></ul>
+      <ul class="facts"><li><code>--agent claude|codex|grok</code> picks one. Otherwise it uses the first one installed.</li><li>A clip with speech over 40% of its length is <span class="nb">A-roll</span>.</li><li>Running it again only sorts clips added since the last run.</li></ul>
     </div>
   </section>
 
-  <section class="section ground-inverse" id="install" aria-labelledby="install-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-5">
-          <h2 id="install-h">Install video-mcp with one command</h2>
-          <p class="t-lead">It adds Homebrew and Node.js if they are missing, then the <code>video-mcp</code> command, ffmpeg, tesseract, whisper-cpp and a speech model.</p>
-          <p>The Download for Mac button gets the same installer as a zip: double-click <b>Install video-mcp.command</b>. If macOS can't verify the developer, open System Settings → Privacy &amp; Security and click <b>Open Anyway</b>.</p>
-        </div>
-        <div class="card m-nolift span-6 start-7 stack-5 vm-install">
-          <div class="cmd">
-            <code>curl -fsSL https://raw.githubusercontent.com/neelsatyavolu/videomcp/main/install.sh | bash</code>
-            <button class="btn btn--secondary" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/neelsatyavolu/videomcp/main/install.sh | bash" hidden>Copy</button>
-          </div>
-          <div class="ic-list">
-            <div class="ic-row"><span class="ic-tile ic-tile--40"><img class="ic ic-tall" src="assets/icons/homebrew.svg" alt="" data-icon="homebrew" width="26" height="40" loading="lazy"></span><span class="ic-row__main"><span class="ic-row__title">Homebrew</span><span class="ic-row__meta">Installs the system tools</span></span><span class="ic-row__end">if missing</span></div>
-            <div class="ic-row"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/nodejs.svg" alt="" data-icon="nodejs" width="35" height="40" loading="lazy"></span><span class="ic-row__main"><span class="ic-row__title">Node.js</span><span class="ic-row__meta">Runs the video-mcp command</span></span><span class="ic-row__end">if missing</span></div>
-            <div class="ic-row"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/ffmpeg-icon.svg" alt="" data-icon="logos:ffmpeg-icon" width="40" height="38" loading="lazy"></span><span class="ic-row__main"><span class="ic-row__title">FFmpeg</span><span class="ic-row__meta">Frames, audio and the quality checks</span></span><span class="ic-row__end">needed</span></div>
-          </div>
-          <a class="link" href="https://github.com/neelsatyavolu/videomcp/blob/main/install.sh">Read install.sh</a>
-        </div>
-      </div>
-      <div class="vm-marquee" data-moment="marquee-row" data-moment-opts='{"speed": 36}' aria-label="Video formats it reads">
-        <ul class="mo-mq__track"><li>MP4</li><li>MOV</li><li>MKV</li><li>WebM</li><li>AVI</li><li>M4V</li><li>WMV</li><li>FLV</li><li>MPEG</li><li>M2TS</li><li>MTS</li><li>3GP</li><li>OGV</li></ul>
-      </div>
+  <section class="wrap sec split" id="install" aria-labelledby="install-h">
+    <div class="say">
+      <h2 id="install-h">Install video-mcp with one command</h2>
+      <p>It adds what's missing, then the <code>video-mcp</code> command, ffmpeg, tesseract, whisper-cpp and a speech model.</p>
+      <p>The <a class="link" href="https://github.com/neelsatyavolu/videomcp/releases/latest/download/Install-video-mcp.zip">Mac download</a> is the same installer as a zip: double-click <b>Install video-mcp.command</b>. If macOS can't verify the developer, open System Settings → Privacy &amp; Security and click <b>Open Anyway</b>.</p>
+      <p class="also"><a class="link" href="https://github.com/neelsatyavolu/videomcp#other-install-options">Build from source</a><a class="link" href="https://github.com/neelsatyavolu/videomcp/releases">All releases</a></p>
+    </div>
+    <div class="card">
+      <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/neelsatyavolu/videomcp/main/install.sh | bash</code><button class="btn small" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/neelsatyavolu/videomcp/main/install.sh | bash" hidden>Copy</button></div>
+      <ul class="needs">
+        <li><img src="/icons/homebrew.svg" alt="" width="24" height="24"><span><b>Homebrew</b>Installs the system tools</span><span>If missing</span></li>
+        <li><img src="/icons/nodejs.svg" alt="" width="24" height="24"><span><b>Node.js</b>Runs the video-mcp command</span><span>If missing</span></li>
+        <li><img src="/icons/ffmpeg-icon.svg" alt="" width="24" height="24"><span><b>FFmpeg</b>Frames, audio and the quality checks</span><span>Needed</span></li>
+      </ul>
+      <p class="card-f"><a class="link" href="https://github.com/neelsatyavolu/videomcp/blob/main/install.sh">Read install.sh</a></p>
+    </div>
+    <p class="formats"><b>Reads</b> MP4, MOV, MKV, WebM, AVI, M4V, WMV, FLV, MPEG, M2TS, MTS, 3GP and OGV</p>
+  </section>
+
+  <section class="wrap sec split" id="faq" aria-labelledby="faq-h">
+    <div class="say">
+      <h2 id="faq-h">Questions</h2>
+      <p><a class="link" href="https://github.com/neelsatyavolu/videomcp/issues">Ask on GitHub</a></p>
+    </div>
+    <div class="faq">
+      <details open><summary>Will it delete or overwrite footage?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ans"><p>No. Clips are moved, never deleted, and a name clash gets “(2)” added. <code>video-mcp sort --undo</code> puts the last run back.</p></div></details><details><summary>Does video-mcp need an API key?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ans"><p>No. It uses the Claude Code, Codex or Grok CLI you are signed in to, in read-only mode.</p></div></details><details><summary>What video data leaves my Mac?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ans"><p>The agent CLI sees each clip's transcript, measurements and a few keyframes. Speech-to-text runs locally with whisper.cpp.</p></div></details><details><summary>What does video-mcp cost?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ans"><p>Nothing. video-mcp is free and MIT licensed; the agent runs on the plan you already have.</p></div></details><details><summary>Is it also an MCP server for video?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ans"><p>Yes. <code>video-mcp install</code> gives Claude, Codex and Grok tools to watch any video.</p></div></details><details><summary>Does the sorter run on Windows?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ans"><p>No. It supports macOS; Linux may work but is untested.</p></div></details>
     </div>
   </section>
 
-  <section class="section" id="faq" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-5">
-          <h2 id="faq-h">Questions</h2>
-          <span class="ic-tile ic-tile--56"><img class="ic ic-ink" src="assets/icons/github.svg" alt="" data-icon="github" width="40" height="39" loading="lazy"></span>
-          <a class="link" href="https://github.com/neelsatyavolu/videomcp/issues">Ask on GitHub</a>
-        </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Will it delete or overwrite footage?</h3><p>No. Clips are moved, never deleted, and a name clash gets “(2)” added. <code>video-mcp sort --undo</code> puts the last run back.</p></div>
-          <div class="faq__item"><h3>Does video-mcp need an API key?</h3><p>No. It uses the Claude Code, Codex or Grok CLI you are signed in to, in read-only mode.</p></div>
-          <div class="faq__item"><h3>What video data leaves my Mac?</h3><p>The agent CLI sees each clip's transcript, measurements and a few keyframes. Speech-to-text runs locally with whisper.cpp.</p></div>
-          <div class="faq__item"><h3>What does video-mcp cost?</h3><p>Nothing. video-mcp is free and MIT licensed; the agent runs on the plan you already have.</p></div>
-          <div class="faq__item"><h3>Is it also an MCP server for video?</h3><p>Yes. <code>video-mcp install</code> gives Claude, Codex and Grok tools to watch any video.</p></div>
-          <div class="faq__item"><h3>Does the sorter run on Windows?</h3><p>No. It supports macOS; Linux may work but is untested.</p></div>
-        </div>
-      </div>
+  <section class="wrap sec" id="contact" aria-labelledby="close-h">
+    <div class="close">
+      <div><h2 id="close-h">Sort your next shoot with video-mcp</h2><p>Version 1.3.2. Free, MIT licensed, for macOS.</p></div>
+      <a class="btn" href="https://github.com/neelsatyavolu/videomcp/releases/latest/download/Install-video-mcp.zip"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Mac</a>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--word vm-close">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Sort your next shoot with video-mcp</h2><p class="t-lead">Version 1.3.1. Free, MIT licensed, for macOS.</p></div>
-        <a class="btn btn--primary" href="https://github.com/neelsatyavolu/videomcp/releases/latest/download/Install-video-mcp.zip">Download for Mac<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <p class="close__word" aria-hidden="true">video-mcp</p>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo vm-logo" href="#top"><span class="vm-rec" aria-hidden="true"></span>video-mcp</a>
-          <p class="footer__lede">Sorts raw footage by topic, roll and take.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Sorting</h3><ul><li><a href="#sort">Dry run</a></li><li><a href="#how">Steps</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Agents</h3><ul><li><a href="#agents">Claude, Codex, Grok</a></li><li><a href="#faq">MCP server</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Install</h3><ul><li><a href="#install">One command</a></li><li><a href="https://github.com/neelsatyavolu/videomcp/releases">Releases</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Source</h3><ul><li><a href="https://github.com/neelsatyavolu/videomcp">GitHub</a></li><li><a href="https://xanom.co">Xanom</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Xanom · MIT licensed</span>
-        <div class="socials"></div>
-        <span>Product names and logos are trademarks of their owners</span>
-      </div>
-    </div>
-  </div>
+<footer class="wrap foot">
+  <p>© 2026 <a href="https://xanom.co">Xanom</a>. MIT licensed. Product names and logos belong to their owners.</p>
+  <nav aria-label="Footer"><a href="https://github.com/neelsatyavolu/videomcp">GitHub</a><a href="https://github.com/neelsatyavolu/videomcp/releases">Releases</a><a href="https://github.com/neelsatyavolu/videomcp#use-as-an-mcp-server">MCP server</a><a href="https://github.com/neelsatyavolu/videomcp/issues">Issues</a></nav>
 </footer>
-
-
-<nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href="https://github.com/neelsatyavolu/videomcp/releases/latest/download/Install-video-mcp.zip">Download for Mac</a>
-</nav>
-
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>
