@@ -150,3 +150,6 @@ code { font-family: var(--font-mono); font-size: .88em; }
   .vm-marquee { margin-top: var(--s-7); }
 }
 .vm-install > .link { justify-self: start; align-self: flex-start; }
+
+/* Waiting to rise into view: set and cleared by startRise() in app.js */
+@media screen and (prefers-reduced-motion: no-preference) { .below { opacity: 0; } }
